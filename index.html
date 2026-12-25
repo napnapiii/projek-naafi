@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khoirun Naafi — Link in Bio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="avatar-wrap">
+      <img class="avatar naafi" src="naafi.jpeg" alt="Foto profil Khoirun Naafi" />
+    </div>
+
+    <h1 class="name">Khoirun Naafi</h1>
+    <p class="role">Teknologi Informasi — ITS</p>
+    <p class="bio">Mahasiswa TI ITS | Belajar UI/UX &amp; Full Stack</p>
+
+    <button class="theme-toggle" id="themeToggle" type="button">Dark Mode</button>
+
+    <nav class="links" aria-label="Tautan sosial">
+      <a class="btn" href="https://github.com/napnapiii" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/Khoirunnaafi" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://instagram.com/khnapii" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="https://strava.com/athletes/khoirunnaafi" target="_blank" rel="noopener">Strava</a>
+    </nav>
+  </main>
+
+   <script>
+    const toggle = document.getElementById("themeToggle");
+    const STORAGE_KEY = "naafi-theme";
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      toggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    // 1. Baca pilihan tersimpan saat halaman dibuka
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    }
+
+    // 2. Simpan setiap kali tombol diklik
+    toggle.addEventListener("click", () => {
+      const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+      applyTheme(nextTheme);
+    });
+  </script>
+
+</body>
+</html>
